@@ -107,6 +107,11 @@ build/                     código objetivo generado (no se versiona)
 Sin arreglos, cadenas como valores, `for`, `break`/`continue` ni punto flotante; el optimizador
 trabaja dentro de bloques básicos (sin análisis de flujo global). Detalle en el documento técnico.
 
+## Entrega
+
+La carpeta `entrega/` contiene el documento técnico (`Documento_Tecnico_Compilador_MiniESC.pdf`) y
+el proyecto completo empaquetado (`compiler-project.zip`).
+
 ## Integrantes
 
 * Isaac Cocoletzi Bautista
