@@ -1,0 +1,10 @@
+// Programa INVÁLIDO a propósito: errores léxicos y sintácticos (se informan varios a la vez).
+func void main() {
+    int x = 5
+    int y = 3 @ 2;
+    if (x > ) {
+        print("hola);
+    }
+    x = ;
+    print(x);
+}

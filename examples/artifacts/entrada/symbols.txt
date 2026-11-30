@@ -1,0 +1,11 @@
+ÁMBITO        NOMBRE  CATEGORÍA  TIPO           LÍNEA:COL  NOMBRE IR
+------------  ------  ---------  -------------  ---------  ---------
+global        maximo  función    int(int, int)  4:10       maximo
+global        main    función    void()         11:11      main
+maximo        a       parámetro  int            4:21       a
+maximo        b       parámetro  int            4:28       b
+main          n       variable   int            12:9       n
+main          suma    variable   int            14:9       suma
+main          mayor   variable   int            15:9       mayor
+main          i       variable   int            16:9       i
+main/bloque1  v       variable   int            18:13      v

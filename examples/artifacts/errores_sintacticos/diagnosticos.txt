@@ -1,0 +1,18 @@
+errores_sintacticos.esc:5:14: error[SIN001] Sintáctico: se esperaba ';' pero se encontró 'int'
+        int x = 5
+                 ^
+errores_sintacticos.esc:6:14: error[SIN001] Sintáctico: se esperaba ';' pero se encontró '2'
+        int y = 3 @ 2;
+                 ^
+errores_sintacticos.esc:6:15: error[LEX001] Léxico: carácter ilegal '@'
+        int y = 3 @ 2;
+                  ^
+errores_sintacticos.esc:7:13: error[SIN002] Sintáctico: se esperaba una expresión pero se encontró ')'
+        if (x > ) {
+                ^
+errores_sintacticos.esc:8:15: error[LEX002] Léxico: cadena sin cerrar (falta '"' antes del fin de línea)
+            print("hola);
+                  ^
+errores_sintacticos.esc:10:9: error[SIN002] Sintáctico: se esperaba una expresión pero se encontró ';'
+        x = ;
+            ^

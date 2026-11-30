@@ -1,0 +1,84 @@
+Program
+|-- VarDecl int contados
+|   `-- init: IntLit 0 : int
+|-- FuncDecl es_primo(int n) -> bool
+|   |-- param: Param int n
+|   `-- body: Block
+|       |-- If
+|       |   |-- cond: BinaryOp '<' : bool
+|       |   |   |-- left: Identifier n : int
+|       |   |   `-- right: IntLit 2 : int
+|       |   `-- then: Block
+|       |       `-- Return
+|       |           `-- value: BoolLit false : bool
+|       |-- VarDecl int d
+|       |   `-- init: IntLit 2 : int
+|       |-- While
+|       |   |-- cond: BinaryOp '<=' : bool
+|       |   |   |-- left: BinaryOp '*' : int
+|       |   |   |   |-- left: Identifier d : int
+|       |   |   |   `-- right: Identifier d : int
+|       |   |   `-- right: Identifier n : int
+|       |   `-- body: Block
+|       |       |-- If
+|       |       |   |-- cond: BinaryOp '==' : bool
+|       |       |   |   |-- left: BinaryOp '%' : int
+|       |       |   |   |   |-- left: Identifier n : int
+|       |       |   |   |   `-- right: Identifier d : int
+|       |       |   |   `-- right: IntLit 0 : int
+|       |       |   `-- then: Block
+|       |       |       `-- Return
+|       |       |           `-- value: BoolLit false : bool
+|       |       `-- Assign
+|       |           |-- target: Identifier d : int
+|       |           `-- value: BinaryOp '+' : int
+|       |               |-- left: Identifier d : int
+|       |               `-- right: IntLit 1 : int
+|       `-- Return
+|           `-- value: BoolLit true : bool
+`-- FuncDecl main() -> void
+    `-- body: Block
+        |-- VarDecl int limite
+        |   `-- init: IntLit 30 : int
+        |-- VarDecl int n
+        |   `-- init: IntLit 2 : int
+        |-- While
+        |   |-- cond: BinaryOp '<=' : bool
+        |   |   |-- left: Identifier n : int
+        |   |   `-- right: Identifier limite : int
+        |   `-- body: Block
+        |       |-- If
+        |       |   |-- cond: BinaryOp '||' : bool
+        |       |   |   |-- left: BinaryOp '&&' : bool
+        |       |   |   |   |-- left: Call es_primo : bool
+        |       |   |   |   |   `-- arg: Identifier n : int
+        |       |   |   |   `-- right: BinaryOp '==' : bool
+        |       |   |   |       |-- left: BinaryOp '%' : int
+        |       |   |   |       |   |-- left: Identifier n : int
+        |       |   |   |       |   `-- right: IntLit 2 : int
+        |       |   |   |       `-- right: IntLit 1 : int
+        |       |   |   `-- right: BinaryOp '==' : bool
+        |       |   |       |-- left: Identifier n : int
+        |       |   |       `-- right: IntLit 2 : int
+        |       |   `-- then: Block
+        |       |       |-- Print
+        |       |       |   |-- arg: Identifier n : int
+        |       |       |   `-- arg: StringLit 'es primo' : string
+        |       |       `-- Assign
+        |       |           |-- target: Identifier contados : int
+        |       |           `-- value: BinaryOp '+' : int
+        |       |               |-- left: Identifier contados : int
+        |       |               `-- right: IntLit 1 : int
+        |       `-- Assign
+        |           |-- target: Identifier n : int
+        |           `-- value: BinaryOp '+' : int
+        |               |-- left: Identifier n : int
+        |               `-- right: IntLit 1 : int
+        |-- Print
+        |   |-- arg: StringLit 'total:' : string
+        |   `-- arg: Identifier contados : int
+        `-- Print
+            |-- arg: StringLit '¿hay más de 10?' : string
+            `-- arg: BinaryOp '>' : bool
+                |-- left: Identifier contados : int
+                `-- right: IntLit 10 : int

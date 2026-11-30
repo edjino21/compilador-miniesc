@@ -1,0 +1,40 @@
+// Fibonacci recursivo e iterativo, y recursión mutua par/impar.
+func int fib(int n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+func int fib_iter(int n) {
+    int a = 0;
+    int b = 1;
+    int i = 0;
+    while (i < n) {
+        int t = a + b;
+        a = b;
+        b = t;
+        i = i + 1;
+    }
+    return a;
+}
+
+func bool par(int n) {
+    if (n == 0) { return true; }
+    return impar(n - 1);
+}
+
+func bool impar(int n) {
+    if (n == 0) { return false; }
+    return par(n - 1);
+}
+
+func void main() {
+    int k = 0;
+    while (k <= 12) {
+        if (fib(k) != fib_iter(k)) {
+            print("DISCREPANCIA en", k);
+        }
+        k = k + 1;
+    }
+    print(fib(12), fib_iter(20));
+    print(par(10), impar(10), par(7));
+}

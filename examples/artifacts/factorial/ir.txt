@@ -1,0 +1,51 @@
+function factorial(n) -> int:
+    %t1 = n <= 1
+    ifFalse %t1 goto L1
+    return 1
+  L1:
+    %t2 = n - 1
+    param %t2
+    %t3 = call factorial, 1
+    %t4 = n * %t3
+    return %t4
+    return 0
+
+function factorial_iter(n) -> int:
+    acc = 1
+    i = 2
+  L2:
+    %t1 = i <= n
+    ifFalse %t1 goto L3
+    %t2 = acc * i
+    acc = %t2
+    %t3 = i + 1
+    i = %t3
+    goto L2
+  L3:
+    return acc
+    return 0
+
+function main() -> void:
+    k = 1
+  L4:
+    %t1 = k <= 10
+    ifFalse %t1 goto L5
+    print_str "factorial de"
+    print_sp
+    print_int k
+    print_sp
+    print_str "="
+    print_sp
+    param k
+    %t2 = call factorial, 1
+    print_int %t2
+    print_sp
+    param k
+    %t3 = call factorial_iter, 1
+    print_int %t3
+    print_nl
+    %t4 = k + 1
+    k = %t4
+    goto L4
+  L5:
+    return

@@ -1,0 +1,27 @@
+// MiniESC · Proyecto integrador de Compiladores (ESCOM-IPN, 5CV4)
+// Autores: Isaac Cocoletzi Bautista, Edgar Correa Cano, Diego Emilio De la Rosa Gamiño, Oscar Moreno Juarez
+// Factorial recursivo e iterativo; muestra funciones, recursión y bucles.
+func int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+func int factorial_iter(int n) {
+    int acc = 1;
+    int i = 2;
+    while (i <= n) {
+        acc = acc * i;
+        i = i + 1;
+    }
+    return acc;
+}
+
+func void main() {
+    int k = 1;
+    while (k <= 10) {
+        print("factorial de", k, "=", factorial(k), factorial_iter(k));
+        k = k + 1;
+    }
+}

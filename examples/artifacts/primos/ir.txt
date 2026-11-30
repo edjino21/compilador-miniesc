@@ -1,0 +1,75 @@
+globals: contados
+
+function __init() -> void:
+    contados = 0
+    return
+
+function es_primo(n) -> bool:
+    %t1 = n < 2
+    ifFalse %t1 goto L1
+    return 0
+  L1:
+    d = 2
+  L2:
+    %t2 = d * d
+    %t3 = %t2 <= n
+    ifFalse %t3 goto L3
+    %t4 = n % d
+    %t5 = %t4 == 0
+    ifFalse %t5 goto L4
+    return 0
+  L4:
+    %t6 = d + 1
+    d = %t6
+    goto L2
+  L3:
+    return 1
+    return 0
+
+function main() -> void:
+    limite = 30
+    n = 2
+  L5:
+    %t1 = n <= limite
+    ifFalse %t1 goto L6
+    param n
+    %t4 = call es_primo, 1
+    ifFalse %t4 goto L9
+    %t5 = n % 2
+    %t6 = %t5 == 1
+    ifFalse %t6 goto L9
+    %t3 = 1
+    goto L10
+  L9:
+    %t3 = 0
+  L10:
+    ifTrue %t3 goto L7
+    %t7 = n == 2
+    ifTrue %t7 goto L7
+    %t2 = 0
+    goto L8
+  L7:
+    %t2 = 1
+  L8:
+    ifFalse %t2 goto L11
+    print_int n
+    print_sp
+    print_str "es primo"
+    print_nl
+    %t8 = contados + 1
+    contados = %t8
+  L11:
+    %t9 = n + 1
+    n = %t9
+    goto L5
+  L6:
+    print_str "total:"
+    print_sp
+    print_int contados
+    print_nl
+    print_str "¿hay más de 10?"
+    print_sp
+    %t10 = contados > 10
+    print_bool %t10
+    print_nl
+    return

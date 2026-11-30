@@ -1,0 +1,10 @@
+ÁMBITO          NOMBRE          CATEGORÍA  TIPO      LÍNEA:COL  NOMBRE IR
+--------------  --------------  ---------  --------  ---------  --------------
+global          factorial       función    int(int)  4:10       factorial
+global          factorial_iter  función    int(int)  11:10      factorial_iter
+global          main            función    void()    21:11      main
+factorial       n               parámetro  int       4:24       n
+factorial_iter  n               parámetro  int       11:29      n
+factorial_iter  acc             variable   int       12:9       acc
+factorial_iter  i               variable   int       13:9       i
+main            k               variable   int       22:9       k

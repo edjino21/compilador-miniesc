@@ -1,0 +1,51 @@
+function maximo(a, b) -> int:
+    %t1 = a > b
+    ifFalse %t1 goto L1
+    return a
+  L1:
+    return b
+    return 0
+
+function main() -> void:
+    n = 0
+    n = read
+    suma = 0
+    %t1 = - 2147483647
+    mayor = %t1
+    i = 0
+  L2:
+    %t2 = i < n
+    ifFalse %t2 goto L3
+    v = 0
+    v = read
+    %t3 = suma + v
+    suma = %t3
+    param mayor
+    param v
+    %t4 = call maximo, 2
+    mayor = %t4
+    %t5 = i + 1
+    i = %t5
+    goto L2
+  L3:
+    print_str "suma ="
+    print_sp
+    print_int suma
+    print_nl
+    print_str "máximo ="
+    print_sp
+    print_int mayor
+    print_nl
+    %t6 = n > 0
+    ifFalse %t6 goto L5
+    print_str "promedio ="
+    print_sp
+    %t7 = suma / n
+    print_int %t7
+    print_nl
+    goto L4
+  L5:
+    print_str "sin datos"
+    print_nl
+  L4:
+    return

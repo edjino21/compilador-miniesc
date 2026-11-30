@@ -1,0 +1,29 @@
+// Ámbitos, sombreado, variables globales y orden de evaluación.
+int g = 10;
+int contador;
+
+func int siguiente() {
+    contador = contador + 1;
+    return contador;
+}
+
+func int shadow(int g) {      // el parámetro oculta a la global
+    g = g + 1;
+    return g;
+}
+
+func void main() {
+    int x = 1;
+    {
+        int x = 2;
+        {
+            int x = 3;
+            print(x);
+        }
+        print(x);
+    }
+    print(x);
+    print(g, shadow(5), g);
+    print(siguiente(), siguiente(), siguiente());
+    print(contador + siguiente());
+}

@@ -1,0 +1,53 @@
+Program
+|-- FuncDecl calcula(int x) -> int
+|   |-- param: Param int x
+|   `-- body: Block
+|       |-- VarDecl int a
+|       |   `-- init: BinaryOp '+' : int
+|       |       |-- left: BinaryOp '*' : int
+|       |       |   |-- left: IntLit 2 : int
+|       |       |   `-- right: IntLit 3 : int
+|       |       `-- right: IntLit 4 : int
+|       |-- VarDecl int b
+|       |   `-- init: BinaryOp '*' : int
+|       |       |-- left: Identifier a : int
+|       |       `-- right: IntLit 2 : int
+|       |-- VarDecl int inutil
+|       |   `-- init: BinaryOp '*' : int
+|       |       |-- left: Identifier x : int
+|       |       `-- right: IntLit 100 : int
+|       |-- VarDecl int y
+|       |   `-- init: BinaryOp '+' : int
+|       |       |-- left: BinaryOp '*' : int
+|       |       |   |-- left: Identifier x : int
+|       |       |   `-- right: IntLit 1 : int
+|       |       `-- right: IntLit 0 : int
+|       |-- VarDecl int z
+|       |   `-- init: BinaryOp '*' : int
+|       |       |-- left: Identifier x : int
+|       |       `-- right: IntLit 2 : int
+|       `-- If
+|           |-- cond: BinaryOp '>' : bool
+|           |   |-- left: Identifier b : int
+|           |   `-- right: IntLit 15 : int
+|           |-- then: Block
+|           |   `-- Return
+|           |       `-- value: BinaryOp '+' : int
+|           |           |-- left: BinaryOp '+' : int
+|           |           |   |-- left: Identifier y : int
+|           |           |   `-- right: Identifier z : int
+|           |           `-- right: Identifier a : int
+|           `-- else: Block
+|               `-- Return
+|                   `-- value: BinaryOp '-' : int
+|                       |-- left: IntLit 0 : int
+|                       `-- right: IntLit 1 : int
+`-- FuncDecl main() -> void
+    `-- body: Block
+        |-- Print
+        |   `-- arg: Call calcula : int
+        |       `-- arg: IntLit 7 : int
+        `-- Print
+            `-- arg: Call calcula : int
+                `-- arg: UnaryOp '-' : int
+                    `-- IntLit 3 : int

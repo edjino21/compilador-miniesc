@@ -1,0 +1,68 @@
+Program
+|-- FuncDecl maximo(int a, int b) -> int
+|   |-- param: Param int a
+|   |-- param: Param int b
+|   `-- body: Block
+|       |-- If
+|       |   |-- cond: BinaryOp '>' : bool
+|       |   |   |-- left: Identifier a : int
+|       |   |   `-- right: Identifier b : int
+|       |   `-- then: Block
+|       |       `-- Return
+|       |           `-- value: Identifier a : int
+|       `-- Return
+|           `-- value: Identifier b : int
+`-- FuncDecl main() -> void
+    `-- body: Block
+        |-- VarDecl int n
+        |-- Read
+        |   `-- target: Identifier n : int
+        |-- VarDecl int suma
+        |   `-- init: IntLit 0 : int
+        |-- VarDecl int mayor
+        |   `-- init: UnaryOp '-' : int
+        |       `-- IntLit 2147483647 : int
+        |-- VarDecl int i
+        |   `-- init: IntLit 0 : int
+        |-- While
+        |   |-- cond: BinaryOp '<' : bool
+        |   |   |-- left: Identifier i : int
+        |   |   `-- right: Identifier n : int
+        |   `-- body: Block
+        |       |-- VarDecl int v
+        |       |-- Read
+        |       |   `-- target: Identifier v : int
+        |       |-- Assign
+        |       |   |-- target: Identifier suma : int
+        |       |   `-- value: BinaryOp '+' : int
+        |       |       |-- left: Identifier suma : int
+        |       |       `-- right: Identifier v : int
+        |       |-- Assign
+        |       |   |-- target: Identifier mayor : int
+        |       |   `-- value: Call maximo : int
+        |       |       |-- arg: Identifier mayor : int
+        |       |       `-- arg: Identifier v : int
+        |       `-- Assign
+        |           |-- target: Identifier i : int
+        |           `-- value: BinaryOp '+' : int
+        |               |-- left: Identifier i : int
+        |               `-- right: IntLit 1 : int
+        |-- Print
+        |   |-- arg: StringLit 'suma =' : string
+        |   `-- arg: Identifier suma : int
+        |-- Print
+        |   |-- arg: StringLit 'máximo =' : string
+        |   `-- arg: Identifier mayor : int
+        `-- If
+            |-- cond: BinaryOp '>' : bool
+            |   |-- left: Identifier n : int
+            |   `-- right: IntLit 0 : int
+            |-- then: Block
+            |   `-- Print
+            |       |-- arg: StringLit 'promedio =' : string
+            |       `-- arg: BinaryOp '/' : int
+            |           |-- left: Identifier suma : int
+            |           `-- right: Identifier n : int
+            `-- else: Block
+                `-- Print
+                    `-- arg: StringLit 'sin datos' : string

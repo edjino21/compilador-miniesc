@@ -1,0 +1,64 @@
+Program
+|-- FuncDecl factorial(int n) -> int
+|   |-- param: Param int n
+|   `-- body: Block
+|       |-- If
+|       |   |-- cond: BinaryOp '<=' : bool
+|       |   |   |-- left: Identifier n : int
+|       |   |   `-- right: IntLit 1 : int
+|       |   `-- then: Block
+|       |       `-- Return
+|       |           `-- value: IntLit 1 : int
+|       `-- Return
+|           `-- value: BinaryOp '*' : int
+|               |-- left: Identifier n : int
+|               `-- right: Call factorial : int
+|                   `-- arg: BinaryOp '-' : int
+|                       |-- left: Identifier n : int
+|                       `-- right: IntLit 1 : int
+|-- FuncDecl factorial_iter(int n) -> int
+|   |-- param: Param int n
+|   `-- body: Block
+|       |-- VarDecl int acc
+|       |   `-- init: IntLit 1 : int
+|       |-- VarDecl int i
+|       |   `-- init: IntLit 2 : int
+|       |-- While
+|       |   |-- cond: BinaryOp '<=' : bool
+|       |   |   |-- left: Identifier i : int
+|       |   |   `-- right: Identifier n : int
+|       |   `-- body: Block
+|       |       |-- Assign
+|       |       |   |-- target: Identifier acc : int
+|       |       |   `-- value: BinaryOp '*' : int
+|       |       |       |-- left: Identifier acc : int
+|       |       |       `-- right: Identifier i : int
+|       |       `-- Assign
+|       |           |-- target: Identifier i : int
+|       |           `-- value: BinaryOp '+' : int
+|       |               |-- left: Identifier i : int
+|       |               `-- right: IntLit 1 : int
+|       `-- Return
+|           `-- value: Identifier acc : int
+`-- FuncDecl main() -> void
+    `-- body: Block
+        |-- VarDecl int k
+        |   `-- init: IntLit 1 : int
+        `-- While
+            |-- cond: BinaryOp '<=' : bool
+            |   |-- left: Identifier k : int
+            |   `-- right: IntLit 10 : int
+            `-- body: Block
+                |-- Print
+                |   |-- arg: StringLit 'factorial de' : string
+                |   |-- arg: Identifier k : int
+                |   |-- arg: StringLit '=' : string
+                |   |-- arg: Call factorial : int
+                |   |   `-- arg: Identifier k : int
+                |   `-- arg: Call factorial_iter : int
+                |       `-- arg: Identifier k : int
+                `-- Assign
+                    |-- target: Identifier k : int
+                    `-- value: BinaryOp '+' : int
+                        |-- left: Identifier k : int
+                        `-- right: IntLit 1 : int

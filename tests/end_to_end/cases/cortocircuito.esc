@@ -1,0 +1,13 @@
+// Los operadores && y || no evalúan el operando derecho si no hace falta.
+func bool v(int id, bool valor) {
+    print("evalua", id);
+    return valor;
+}
+
+func void main() {
+    print(v(1, false) && v(2, true));
+    print(v(3, true) || v(4, true));
+    print(v(5, true) && v(6, false));
+    print(v(7, false) || v(8, true));
+    print(v(9, false) && v(10, true) || v(11, true));
+}

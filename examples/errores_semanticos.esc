@@ -1,0 +1,31 @@
+// MiniESC · Proyecto integrador de Compiladores (ESCOM-IPN, 5CV4)
+// Autores: Isaac Cocoletzi Bautista, Edgar Correa Cano, Diego Emilio De la Rosa Gamiño, Oscar Moreno Juarez
+// Programa INVÁLIDO a propósito: sintácticamente correcto, con varios errores semánticos.
+func int doble(int n) {
+    return n * 2;
+}
+
+func bool es_par(int n) {
+    if (n % 2 == 0) {
+        return true;
+    }
+}
+
+func void saluda() {
+    print("hola");
+}
+
+func void main() {
+    int a = 10;
+    bool b = a;                // int -> bool
+    int a = 3;                 // redeclaración
+    c = a + 1;                 // 'c' no declarado
+    if (a) { print(a); }       // condición no bool
+    print(doble(1, 2));        // número de argumentos
+    print(doble(true));        // tipo de argumento
+    int r = a / 0;             // división entre cero constante
+    bool q = a && b;           // && requiere bool
+    int w = saluda();          // void usado como valor
+    read(b);                   // read solo admite int
+    a = es_par;                // función usada como variable
+}

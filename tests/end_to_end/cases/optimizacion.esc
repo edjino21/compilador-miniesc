@@ -1,0 +1,19 @@
+// Programa pensado para lucir el optimizador: constantes, identidades algebraicas,
+// ramas con condición constante y variables que nunca se leen.
+func int calcula(int x) {
+    int a = 2 * 3 + 4;         // se pliega a 10
+    int b = a * 2;             // se propaga y se pliega a 20
+    int inutil = x * 100;      // nunca se lee: código muerto
+    int y = x * 1 + 0;         // identidades: queda y = x
+    int z = x * 2;             // reducción de fuerza: x + x
+    if (b > 15) {              // condición constante verdadera
+        return y + z + a;
+    } else {
+        return 0 - 1;          // rama inalcanzable
+    }
+}
+
+func void main() {
+    print(calcula(7));
+    print(calcula(-3));
+}

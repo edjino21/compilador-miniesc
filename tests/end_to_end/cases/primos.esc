@@ -1,0 +1,30 @@
+// Primos hasta un límite: funciones bool, módulo, cortocircuito y variable global.
+int contados = 0;          // global: se inicializa en el arranque
+
+func bool es_primo(int n) {
+    if (n < 2) {
+        return false;
+    }
+    int d = 2;
+    while (d * d <= n) {
+        if (n % d == 0) {
+            return false;
+        }
+        d = d + 1;
+    }
+    return true;
+}
+
+func void main() {
+    int limite = 30;
+    int n = 2;
+    while (n <= limite) {
+        if (es_primo(n) && n % 2 == 1 || n == 2) {
+            print(n, "es primo");
+            contados = contados + 1;
+        }
+        n = n + 1;
+    }
+    print("total:", contados);
+    print("¿hay más de 10?", contados > 10);
+}

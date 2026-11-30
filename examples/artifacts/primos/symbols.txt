@@ -1,0 +1,9 @@
+ÁMBITO    NOMBRE    CATEGORÍA  TIPO       LÍNEA:COL  NOMBRE IR
+--------  --------  ---------  ---------  ---------  ---------
+global    contados  global     int        4:5        contados
+global    es_primo  función    bool(int)  6:11       es_primo
+global    main      función    void()     20:11      main
+es_primo  n         parámetro  int        6:24       n
+es_primo  d         variable   int        10:9       d
+main      limite    variable   int        21:9       limite
+main      n         variable   int        22:9       n

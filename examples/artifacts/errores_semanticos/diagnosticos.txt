@@ -1,0 +1,45 @@
+errores_semanticos.esc:8:11: error[SEM010] Semántico: la función 'es_par' puede terminar sin retornar un valor de tipo bool
+    func bool es_par(int n) {
+              ^
+errores_semanticos.esc:20:14: error[SEM003] Semántico: no se puede inicializar 'b' de tipo bool con un valor de tipo int
+        bool b = a;                // int -> bool
+                 ^
+errores_semanticos.esc:21:9: error[SEM002] Semántico: 'a' ya está declarado en este ámbito (línea 19)
+        int a = 3;                 // redeclaración
+            ^
+errores_semanticos.esc:22:5: error[SEM001] Semántico: el identificador 'c' no está declarado
+        c = a + 1;                 // 'c' no declarado
+        ^
+errores_semanticos.esc:23:9: error[SEM005] Semántico: la condición de 'if' debe ser bool, se obtuvo int
+        if (a) { print(a); }       // condición no bool
+            ^
+errores_semanticos.esc:24:11: error[SEM007] Semántico: 'doble' espera 1 argumento(s) pero recibe 2
+        print(doble(1, 2));        // número de argumentos
+              ^
+errores_semanticos.esc:25:17: error[SEM008] Semántico: argumento 1 de 'doble': se esperaba int, se obtuvo bool
+        print(doble(true));        // tipo de argumento
+                    ^
+errores_semanticos.esc:26:9: warning[SEM900] Semántico: la variable 'r' se declara pero nunca se lee
+        int r = a / 0;             // división entre cero constante
+            ^
+errores_semanticos.esc:26:17: error[SEM014] Semántico: división entre cero constante con '/'
+        int r = a / 0;             // división entre cero constante
+                    ^
+errores_semanticos.esc:27:10: warning[SEM900] Semántico: la variable 'q' se declara pero nunca se lee
+        bool q = a && b;           // && requiere bool
+             ^
+errores_semanticos.esc:27:16: error[SEM004] Semántico: el operador '&&' requiere operandos bool, se obtuvo int y bool
+        bool q = a && b;           // && requiere bool
+                   ^
+errores_semanticos.esc:28:9: warning[SEM900] Semántico: la variable 'w' se declara pero nunca se lee
+        int w = saluda();          // void usado como valor
+            ^
+errores_semanticos.esc:28:13: error[SEM013] Semántico: 'saluda' no retorna valor (es void) y se usa como expresión
+        int w = saluda();          // void usado como valor
+                ^
+errores_semanticos.esc:29:10: error[SEM015] Semántico: 'read' solo admite variables int, 'b' es bool
+        read(b);                   // read solo admite int
+             ^
+errores_semanticos.esc:30:9: error[SEM012] Semántico: 'es_par' es una función, no una variable (¿faltan los paréntesis?)
+        a = es_par;                // función usada como variable
+            ^

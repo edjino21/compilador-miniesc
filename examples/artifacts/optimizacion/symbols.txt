@@ -1,0 +1,10 @@
+ÁMBITO   NOMBRE   CATEGORÍA  TIPO      LÍNEA:COL  NOMBRE IR
+-------  -------  ---------  --------  ---------  ---------
+global   calcula  función    int(int)  5:10       calcula
+global   main     función    void()    18:11      main
+calcula  x        parámetro  int       5:22       x
+calcula  a        variable   int       6:9        a
+calcula  b        variable   int       7:9        b
+calcula  inutil   variable   int       8:9        inutil
+calcula  y        variable   int       9:9        y
+calcula  z        variable   int       10:9       z

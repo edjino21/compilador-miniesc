@@ -1,0 +1,27 @@
+function calcula(x) -> int:
+    %t7 = x + x
+    %t9 = x + %t7
+    %t10 = %t9 + 10
+    return %t10
+
+function main() -> void:
+    param 7
+    %t1 = call calcula, 1
+    print_int %t1
+    print_nl
+    param -3
+    %t3 = call calcula, 1
+    print_int %t3
+    print_nl
+    return
+
+; Estadísticas del optimizador
+; codigo_muerto_eliminado: 13
+; constantes_plegadas: 6
+; etiquetas_eliminadas: 2
+; instrucciones_inalcanzables: 3
+; operandos_propagados: 13
+; reducciones_de_fuerza: 1
+; saltos_plegados: 1
+; simplificaciones_algebraicas: 2
+; temporales_fusionados: 1

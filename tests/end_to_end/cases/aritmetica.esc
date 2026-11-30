@@ -1,0 +1,15 @@
+// Semántica numérica: división truncada hacia cero, módulo con signo del dividendo,
+// envoltura de 32 bits, precedencia y lógica booleana.
+func void main() {
+    int a = -7;
+    int b = 2;
+    print(a / b, a % b, 7 / -2, 7 % -2);
+    print(2147483647 + 1);
+    print(-2147483647 - 2);
+    print(65536 * 65536);
+    print(1 + 2 * 3 - 4 / 2);
+    print(-(3 + 4) * 2);
+    print(10 - 3 - 2);
+    print(1 < 2 == true, 3 >= 3, 4 != 4);
+    print(!(1 < 2) || 5 % 2 == 1 && true);
+}
